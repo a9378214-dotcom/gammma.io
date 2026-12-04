@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Gama Decoration</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <h2>GAMA</h2>
+      <p>DECORATION</p>
+    </div>
+
+    <nav>
+      <a href="#" class="active">Dashboard</a>
+      <a href="#profil">Profil Website</a>
+      <a href="#kategori">Kategori</a>
+      <a href="#galeri">Galeri Foto</a>
+      <a href="#akun" id="account-menu">Kelola Akun</a>
+    </nav>
+
+    <button id="logout-button">Keluar</button>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <h1>Dashboard</h1>
+        <p>Pengelolaan Website Gama Decoration</p>
+      </div>
+
+      <div class="user-info">
+        <span id="user-name">Memuat...</span>
+        <small id="user-role"></small>
+      </div>
+    </header>
+
+    <section class="welcome">
+      <h2>Selamat Datang di Dashboard</h2>
+      <p>Kelola informasi dan tampilan website Gama Decoration melalui halaman ini.</p>
+    </section>
+
+    <section class="dashboard-cards">
+      <div class="dashboard-card">
+        <h3>Profil Website</h3>
+        <p>Kelola informasi dan identitas usaha.</p>
+      </div>
+
+      <div class="dashboard-card">
+        <h3>Kategori</h3>
+        <p>Kelola kategori dekorasi.</p>
+      </div>
+
+      <div class="dashboard-card">
+        <h3>Galeri Foto</h3>
+        <p>Tambah dan kelola dokumentasi dekorasi.</p>
+      </div>
+    </section>
+
+    <section class="management-section" id="profil">
+      <h2>Profil Website</h2>
+      <p>Bagian pengelolaan informasi profil akan dibuat pada tahap berikutnya.</p>
+    </section>
+
+    <section class="management-section" id="kategori">
+      <h2>Kategori Dekorasi</h2>
+      <p>Bagian pengelolaan kategori akan dibuat pada tahap berikutnya.</p>
+    </section>
+
+    <section class="management-section" id="galeri">
+      <h2>Galeri Foto</h2>
+      <p>Bagian pengelolaan foto akan dibuat pada tahap berikutnya.</p>
+    </section>
+
+    <section class="management-section" id="akun">
+      <h2>Kelola Akun</h2>
+      <p>Pengelolaan akun khusus pemilik (owner).</p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

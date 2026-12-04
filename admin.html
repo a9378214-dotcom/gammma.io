@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Admin | Gama Decoration</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <main class="login-container">
+    <section class="login-card">
+      <div class="login-brand">
+        <h1>GAMA DECORATION</h1>
+        <p>Management Dashboard</p>
+      </div>
+
+      <div id="login-section">
+        <h2>Selamat Datang</h2>
+        <p class="login-description">
+          Silakan masuk menggunakan akun yang telah terdaftar.
+        </p>
+
+        <form id="login-form">
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="Masukkan email"
+            required
+          >
+
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="Masukkan password"
+            required
+          >
+
+          <button type="submit" id="login-button">
+            Masuk Dashboard
+          </button>
+
+          <p id="login-message"></p>
+        </form>
+      </div>
+
+      <p class="login-footer">
+        © 2026 Gama Decoration
+      </p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
