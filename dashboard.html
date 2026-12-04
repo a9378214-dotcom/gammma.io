@@ -15,22 +15,40 @@
       <p>DECORATION</p>
     </div>
 
-    <nav>
-      <a href="#" class="active">Dashboard</a>
-      <a href="#profil">Profil Website</a>
-      <a href="#kategori">Kategori</a>
-      <a href="#galeri">Galeri Foto</a>
-      <a href="#akun" id="account-menu">Kelola Akun</a>
+    <nav id="sidebar-nav">
+      <a href="#dashboard" class="nav-link active" data-page="dashboard">
+        Dashboard
+      </a>
+      <a href="#profil" class="nav-link" data-page="profil">
+        Profil Website
+      </a>
+      <a href="#kategori" class="nav-link" data-page="kategori">
+        Kategori
+      </a>
+      <a href="#galeri" class="nav-link" data-page="galeri">
+        Galeri Foto
+      </a>
+      <a href="#akun" class="nav-link" data-page="akun" id="account-menu">
+        Kelola Akun
+      </a>
     </nav>
 
-    <button id="logout-button">Keluar</button>
+    <div class="sidebar-bottom">
+      <a href="index.html" class="back-link">
+        <span class="back-arrow">←</span>
+        <span>Kembali ke Website</span>
+      </a>
+
+      <button id="logout-button">Keluar</button>
+    </div>
   </aside>
 
   <main class="main-content">
+
     <header class="topbar">
       <div>
-        <h1>Dashboard</h1>
-        <p>Pengelolaan Website Gama Decoration</p>
+        <h1 id="page-title">Dashboard</h1>
+        <p id="page-subtitle">Pengelolaan Website Gama Decoration</p>
       </div>
 
       <div class="user-info">
@@ -39,51 +57,106 @@
       </div>
     </header>
 
-    <section class="welcome">
-      <h2>Selamat Datang di Dashboard</h2>
-      <p>Kelola informasi dan tampilan website Gama Decoration melalui halaman ini.</p>
-    </section>
-
-    <section class="dashboard-cards">
-      <div class="dashboard-card">
-        <h3>Profil Website</h3>
-        <p>Kelola informasi dan identitas usaha.</p>
+    <!-- HALAMAN DASHBOARD -->
+    <section class="page-section active" id="page-dashboard">
+      <div class="welcome">
+        <h2>Selamat Datang di Dashboard</h2>
+        <p>
+          Kelola informasi, kategori, dan dokumentasi dekorasi
+          Gama Decoration melalui halaman pengelolaan ini.
+        </p>
       </div>
 
-      <div class="dashboard-card">
-        <h3>Kategori</h3>
-        <p>Kelola kategori dekorasi.</p>
+      <div class="dashboard-cards">
+        <button class="dashboard-card" data-go="profil">
+          <h3>Profil Website</h3>
+          <p>Kelola informasi dan identitas usaha.</p>
+          <span>Buka halaman →</span>
+        </button>
+
+        <button class="dashboard-card" data-go="kategori">
+          <h3>Kategori</h3>
+          <p>Kelola kategori dekorasi.</p>
+          <span>Buka halaman →</span>
+        </button>
+
+        <button class="dashboard-card" data-go="galeri">
+          <h3>Galeri Foto</h3>
+          <p>Kelola dokumentasi dekorasi.</p>
+          <span>Buka halaman →</span>
+        </button>
       </div>
 
-      <div class="dashboard-card">
-        <h3>Galeri Foto</h3>
-        <p>Tambah dan kelola dokumentasi dekorasi.</p>
+      <div class="management-section">
+        <h2>Informasi Pengelolaan</h2>
+        <p>
+          Gunakan menu di sebelah kiri untuk membuka bagian
+          pengelolaan website yang ingin kamu ubah.
+        </p>
       </div>
     </section>
 
-    <section class="management-section" id="profil">
-      <h2>Profil Website</h2>
-      <p>Bagian pengelolaan informasi profil akan dibuat pada tahap berikutnya.</p>
+    <!-- HALAMAN PROFIL -->
+    <section class="page-section" id="page-profil">
+      <div class="management-section">
+        <h2>Profil Website</h2>
+        <p>
+          Halaman untuk mengelola nama usaha, deskripsi,
+          alamat, kontak, dan informasi Gama Decoration.
+        </p>
+        <div class="coming-soon">
+          Fitur pengeditan profil akan ditambahkan pada tahap berikutnya.
+        </div>
+      </div>
     </section>
 
-    <section class="management-section" id="kategori">
-      <h2>Kategori Dekorasi</h2>
-      <p>Bagian pengelolaan kategori akan dibuat pada tahap berikutnya.</p>
+    <!-- HALAMAN KATEGORI -->
+    <section class="page-section" id="page-kategori">
+      <div class="management-section">
+        <h2>Kategori Dekorasi</h2>
+        <p>
+          Kelola kategori dekorasi yang ditampilkan pada website.
+        </p>
+        <div class="coming-soon">
+          Fitur tambah, edit, dan hapus kategori akan ditambahkan
+          pada tahap berikutnya.
+        </div>
+      </div>
     </section>
 
-    <section class="management-section" id="galeri">
-      <h2>Galeri Foto</h2>
-      <p>Bagian pengelolaan foto akan dibuat pada tahap berikutnya.</p>
+    <!-- HALAMAN GALERI -->
+    <section class="page-section" id="page-galeri">
+      <div class="management-section">
+        <h2>Galeri Foto</h2>
+        <p>
+          Kelola dokumentasi hasil dekorasi Gama Decoration.
+        </p>
+        <div class="coming-soon">
+          Fitur upload, edit, dan hapus foto akan ditambahkan
+          pada tahap berikutnya.
+        </div>
+      </div>
     </section>
 
-    <section class="management-section" id="akun">
-      <h2>Kelola Akun</h2>
-      <p>Pengelolaan akun khusus pemilik (owner).</p>
+    <!-- HALAMAN AKUN -->
+    <section class="page-section" id="page-akun">
+      <div class="management-section">
+        <h2>Kelola Akun</h2>
+        <p>
+          Halaman khusus Owner untuk mengelola akun admin
+          yang memiliki akses ke dashboard.
+        </p>
+        <div class="coming-soon">
+          Fitur pengelolaan akun akan ditambahkan pada tahap berikutnya.
+        </div>
+      </div>
     </section>
+
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase.js"></script>
   <script src="dashboard.js"></script>
+
 </body>
 </html>
