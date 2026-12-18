@@ -16,21 +16,11 @@
     </div>
 
     <nav id="sidebar-nav">
-      <a href="#dashboard" class="nav-link active" data-page="dashboard">
-        Dashboard
-      </a>
-      <a href="#profil" class="nav-link" data-page="profil">
-        Profil Website
-      </a>
-      <a href="#kategori" class="nav-link" data-page="kategori">
-        Kategori
-      </a>
-      <a href="#galeri" class="nav-link" data-page="galeri">
-        Galeri Foto
-      </a>
-      <a href="#akun" class="nav-link" data-page="akun" id="account-menu">
-        Kelola Akun
-      </a>
+      <a href="#dashboard" class="nav-link active" data-page="dashboard">Dashboard</a>
+      <a href="#profil" class="nav-link" data-page="profil">Profil Website</a>
+      <a href="#kategori" class="nav-link" data-page="kategori">Kategori</a>
+      <a href="#galeri" class="nav-link" data-page="galeri">Galeri Foto</a>
+      <a href="#akun" class="nav-link" data-page="akun" id="account-menu">Kelola Akun</a>
     </nav>
 
     <div class="sidebar-bottom">
@@ -38,7 +28,6 @@
         <span class="back-arrow">←</span>
         <span>Kembali ke Website</span>
       </a>
-
       <button id="logout-button">Keluar</button>
     </div>
   </aside>
@@ -50,7 +39,6 @@
         <h1 id="page-title">Dashboard</h1>
         <p id="page-subtitle">Pengelolaan Website Gama Decoration</p>
       </div>
-
       <div class="user-info">
         <span id="user-name">Memuat...</span>
         <small id="user-role"></small>
@@ -100,13 +88,47 @@
     <section class="page-section" id="page-profil">
       <div class="management-section">
         <h2>Profil Website</h2>
-        <p>
-          Halaman untuk mengelola nama usaha, deskripsi,
-          alamat, kontak, dan informasi Gama Decoration.
-        </p>
-        <div class="coming-soon">
-          Fitur pengeditan profil akan ditambahkan pada tahap berikutnya.
-        </div>
+        <p>Ubah informasi identitas dan profil Gama Decoration melalui formulir berikut.</p>
+
+        <form id="profile-form" class="profile-form">
+
+          <div class="form-group">
+            <label for="business-name">Nama Usaha</label>
+            <input type="text" id="business-name" placeholder="Gama Decoration" required>
+          </div>
+
+          <div class="form-group">
+            <label for="founded-year">Tahun Berdiri</label>
+            <input type="number" id="founded-year" placeholder="2022">
+          </div>
+
+          <div class="form-group">
+            <label for="business-address">Alamat Usaha</label>
+            <input type="text" id="business-address" placeholder="Kelet, Keling, Jepara">
+          </div>
+
+          <div class="form-group">
+            <label for="business-description">Deskripsi Profil</label>
+            <textarea id="business-description" rows="6" placeholder="Ceritakan profil dan perjalanan Gama Decoration..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="business-whatsapp">Nomor WhatsApp</label>
+            <input type="text" id="business-whatsapp" placeholder="6282229041172">
+          </div>
+
+          <div class="form-group">
+            <label for="business-instagram">Instagram</label>
+            <input type="text" id="business-instagram" placeholder="@gama_decoration">
+          </div>
+
+          <button type="submit" id="save-profile-button">
+            Simpan Perubahan
+          </button>
+
+          <p id="profile-message"></p>
+
+        </form>
       </div>
     </section>
 
@@ -114,12 +136,9 @@
     <section class="page-section" id="page-kategori">
       <div class="management-section">
         <h2>Kategori Dekorasi</h2>
-        <p>
-          Kelola kategori dekorasi yang ditampilkan pada website.
-        </p>
+        <p>Kelola kategori dekorasi yang ditampilkan pada website.</p>
         <div class="coming-soon">
-          Fitur tambah, edit, dan hapus kategori akan ditambahkan
-          pada tahap berikutnya.
+          Fitur tambah, edit, dan hapus kategori akan ditambahkan pada tahap berikutnya.
         </div>
       </div>
     </section>
@@ -128,12 +147,9 @@
     <section class="page-section" id="page-galeri">
       <div class="management-section">
         <h2>Galeri Foto</h2>
-        <p>
-          Kelola dokumentasi hasil dekorasi Gama Decoration.
-        </p>
+        <p>Kelola dokumentasi hasil dekorasi Gama Decoration.</p>
         <div class="coming-soon">
-          Fitur upload, edit, dan hapus foto akan ditambahkan
-          pada tahap berikutnya.
+          Fitur upload, edit, dan hapus foto akan ditambahkan pada tahap berikutnya.
         </div>
       </div>
     </section>

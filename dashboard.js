@@ -11,6 +11,11 @@ document.addEventListener("DOMContentLoaded", async function () {
   const pageTitle = document.getElementById("page-title");
   const pageSubtitle = document.getElementById("page-subtitle");
 
+  // FORM PROFIL WEBSITE
+  const profileForm = document.getElementById("profile-form");
+  const saveProfileButton = document.getElementById("save-profile-button");
+  const profileMessage = document.getElementById("profile-message");
+
   const pageInformation = {
     dashboard: {
       title: "Dashboard",
@@ -149,6 +154,129 @@ document.addEventListener("DOMContentLoaded", async function () {
     window.location.hash.replace("#", "") || "dashboard";
 
   showPage(initialPage);
+
+  // ==================================
+  // FITUR PROFIL WEBSITE
+  // ==================================
+
+  const profileFields = {
+    name: document.getElementById("business-name"),
+    year: document.getElementById("founded-year"),
+    address: document.getElementById("business-address"),
+    description: document.getElementById("business-description"),
+    whatsapp: document.getElementById("business-whatsapp"),
+    instagram: document.getElementById("business-instagram")
+  };
+
+  const profileKey = "business_profile";
+
+  // NILAI AWAL PROFIL
+  function fillDefaultProfile() {
+    profileFields.name.value = "Gama Decoration";
+    profileFields.year.value = "2022";
+    profileFields.address.value = "Kelet, Keling, Jepara";
+    profileFields.description.value = "";
+    profileFields.whatsapp.value = "6282229041172";
+    profileFields.instagram.value = "@gama_decoration";
+  }
+
+  // AMBIL DATA PROFIL DARI SUPABASE
+  async function loadBusinessProfile() {
+    const { data, error } = await supabaseClient
+      .from("site_content")
+      .select("content_value")
+      .eq("content_key", profileKey)
+      .maybeSingle();
+
+    if (error) {
+      throw error;
+    }
+
+    if (!data) {
+      fillDefaultProfile();
+      return;
+    }
+
+    const savedProfile = data.content_value || {};
+
+    profileFields.name.value = savedProfile.name || "";
+    profileFields.year.value = savedProfile.year || "";
+    profileFields.address.value = savedProfile.address || "";
+    profileFields.description.value = savedProfile.description || "";
+    profileFields.whatsapp.value = savedProfile.whatsapp || "";
+    profileFields.instagram.value = savedProfile.instagram || "";
+  }
+
+  // TAMPILKAN DATA PROFIL
+  try {
+    await loadBusinessProfile();
+  } catch (error) {
+    profileMessage.style.color = "#b44343";
+    profileMessage.textContent =
+      "Gagal memuat profil: " + error.message;
+  }
+
+  // SIMPAN PERUBAHAN PROFIL
+  profileForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    saveProfileButton.disabled = true;
+    saveProfileButton.textContent = "Menyimpan...";
+    profileMessage.textContent = "";
+
+    const businessProfile = {
+      name: profileFields.name.value.trim(),
+      year: profileFields.year.value.trim(),
+      address: profileFields.address.value.trim(),
+      description: profileFields.description.value.trim(),
+      whatsapp: profileFields.whatsapp.value.trim(),
+      instagram: profileFields.instagram.value.trim()
+    };
+
+    try {
+      // COBA MEMPERBARUI DATA YANG SUDAH ADA
+      const { data, error } = await supabaseClient
+        .from("site_content")
+        .update({
+          content_value: businessProfile,
+          updated_at: new Date().toISOString()
+        })
+        .eq("content_key", profileKey)
+        .select("content_key")
+        .maybeSingle();
+
+      if (error) {
+        throw error;
+      }
+
+      // JIKA BELUM ADA, BUAT DATA BARU
+      if (!data) {
+        const { error: insertError } = await supabaseClient
+          .from("site_content")
+          .insert({
+            content_key: profileKey,
+            content_value: businessProfile
+          });
+
+        if (insertError) {
+          throw insertError;
+        }
+      }
+
+      profileMessage.style.color = "#39734a";
+      profileMessage.textContent =
+        "Profil website berhasil disimpan.";
+
+    } catch (error) {
+      profileMessage.style.color = "#b44343";
+      profileMessage.textContent =
+        "Gagal menyimpan: " + error.message;
+
+    } finally {
+      saveProfileButton.disabled = false;
+      saveProfileButton.textContent = "Simpan Perubahan";
+    }
+  });
 
   // TOMBOL LOGOUT
   logoutButton.addEventListener("click", async function () {

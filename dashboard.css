@@ -325,3 +325,89 @@ body {
     text-align: left;
   }
 }
+
+/* ==================================
+   FORM PROFIL WEBSITE
+================================== */
+
+.profile-form {
+  max-width: 760px;
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.profile-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profile-form label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #493b2d;
+}
+
+.profile-form input,
+.profile-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #d8cbb8;
+  border-radius: 6px;
+  background: #fffdf9;
+  color: #493b2d;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.profile-form input:focus,
+.profile-form textarea:focus {
+  border-color: #b99b6c;
+}
+
+.profile-form textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+
+#save-profile-button {
+  width: fit-content;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 5px;
+  background: #493b2d;
+  color: #fffdf9;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#save-profile-button:hover {
+  background: #806746;
+}
+
+#save-profile-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#profile-message {
+  font-size: 14px;
+  margin-top: 0;
+}
+
+@media (max-width: 600px) {
+  .profile-form {
+    width: 100%;
+  }
+
+  #save-profile-button {
+    width: 100%;
+  }
+}

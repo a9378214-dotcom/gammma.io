@@ -1,7 +1,7 @@
 
 // =====================================
 // GAMA DECORATION
-// Website Navigation & Interaction
+// Website Navigation, Interaction & Supabase
 // =====================================
 
 // DATA TEMA DEKORASI
@@ -49,7 +49,6 @@ function showPage(pageName) {
     targetPage.classList.add("active");
   }
 
-  // Mengatur navigasi aktif
   navLinks.forEach(link => {
     link.classList.toggle(
       "active",
@@ -57,11 +56,9 @@ function showPage(pageName) {
     );
   });
 
-  // Menutup menu pada tampilan HP
   navigation.classList.remove("open");
   menuToggle.textContent = "☰";
 
-  // Kembali ke bagian atas halaman
   window.scrollTo({
     top: 0,
     behavior: "smooth"
@@ -95,24 +92,141 @@ document.querySelectorAll("[data-detail]").forEach(button => {
 
     if (!theme) return;
 
-    // Mengubah judul detail
     document.getElementById("detailTitle").textContent =
       theme.title;
 
-    // Mengubah deskripsi detail
     document.getElementById("detailDescription").textContent =
       theme.description;
 
-    // Mengubah foto utama
     document.getElementById("detailImage").src =
       theme.image;
 
-    // Membuka halaman detail
     showPage("detail");
   });
 });
 
+// =====================================
+// MEMUAT PROFIL DARI SUPABASE
+// =====================================
+
+async function loadBusinessProfile() {
+  try {
+    const { data, error } = await supabaseClient
+      .from("site_content")
+      .select("content_value")
+      .eq("content_key", "business_profile")
+      .maybeSingle();
+
+    if (error) {
+      throw error;
+    }
+
+    // Jika belum ada data, gunakan tampilan HTML awal
+    if (!data || !data.content_value) {
+      return;
+    }
+
+    const profile = data.content_value;
+
+    // PERBARUI JUDUL WEBSITE
+    if (profile.name) {
+      document.title = profile.name + " | Wedding Decoration";
+    }
+
+    // PERBARUI SELURUH ISI DESKRIPSI PROFIL
+    const profileText = document.querySelector(".profile-text");
+
+    if (profileText && profile.description) {
+
+      // Hapus semua paragraf lama
+      const oldParagraphs = profileText.querySelectorAll("p");
+
+      oldParagraphs.forEach(paragraph => {
+        paragraph.remove();
+      });
+
+      // Pisahkan teks berdasarkan baris kosong
+      const paragraphs = profile.description
+        .split(/\n\s*\n/)
+        .map(text => text.trim())
+        .filter(text => text.length > 0);
+
+      // Tampilkan setiap bagian sebagai paragraf
+      paragraphs.forEach(text => {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = text;
+        profileText.appendChild(paragraph);
+      });
+    }
+
+    // TAMPILKAN TAHUN BERDIRI DAN ALAMAT
+    if (profileText && (profile.year || profile.address)) {
+      const businessInfo = [];
+
+      if (profile.year) {
+        businessInfo.push("Berdiri sejak tahun " + profile.year);
+      }
+
+      if (profile.address) {
+        businessInfo.push("Berlokasi di " + profile.address);
+      }
+
+      const infoParagraph = document.createElement("p");
+      infoParagraph.textContent = businessInfo.join(". ") + ".";
+
+      profileText.appendChild(infoParagraph);
+    }
+
+    // PERBARUI ALAMAT DI FOOTER
+    const footerAddress =
+      document.querySelector(".footer-contact p:first-of-type");
+
+    if (footerAddress && profile.address) {
+      footerAddress.textContent = profile.address;
+    }
+
+    // PERBARUI NOMOR WHATSAPP
+    if (profile.whatsapp) {
+      let phoneNumber = profile.whatsapp.replace(/\D/g, "");
+
+      // Ubah awalan 0 menjadi kode negara Indonesia
+      if (phoneNumber.startsWith("0")) {
+        phoneNumber = "62" + phoneNumber.substring(1);
+      }
+
+      const whatsappLinks =
+        document.querySelectorAll('a[href*="wa.me/"]');
+
+      whatsappLinks.forEach(link => {
+        link.href = "https://wa.me/" + phoneNumber;
+      });
+
+      const footerWhatsapp =
+        document.querySelector(".footer-contact p:nth-of-type(2)");
+
+      if (footerWhatsapp) {
+        footerWhatsapp.textContent =
+          "WhatsApp: " + profile.whatsapp;
+      }
+    }
+
+    console.log("Profil Gama Decoration berhasil dimuat.");
+
+  } catch (error) {
+    console.error(
+      "Gagal memuat profil dari Supabase:",
+      error.message
+    );
+  }
+}
+
+// JALANKAN PEMUATAN PROFIL
+loadBusinessProfile();
+
+// =====================================
 // TAHUN FOOTER OTOMATIS
+// =====================================
+
 const footerYear = document.querySelector(".footer-bottom");
 
 if (footerYear) {
