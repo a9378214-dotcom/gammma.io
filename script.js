@@ -1,10 +1,9 @@
 
-// =====================================
-// GAMA DECORATION
-// Website Navigation, Interaction & Supabase
-// =====================================
+ // =====================================
+ // GAMA DECORATION
+ // Website Navigation, Interaction & Supabase
+ // =====================================
 
-// DATA TEMA DEKORASI
 const themeData = {
   akad: {
     title: "Akad Wedding",
@@ -31,13 +30,19 @@ const themeData = {
   }
 };
 
+// =====================================
 // ELEMEN WEBSITE
+// =====================================
+
 const pages = document.querySelectorAll(".page");
 const navLinks = document.querySelectorAll(".nav-link");
 const navigation = document.getElementById("navigation");
 const menuToggle = document.getElementById("menuToggle");
 
-// FUNGSI PINDAH HALAMAN
+// =====================================
+// NAVIGASI
+// =====================================
+
 function showPage(pageName) {
   pages.forEach(page => {
     page.classList.remove("active");
@@ -65,11 +70,9 @@ function showPage(pageName) {
   });
 }
 
-// TOMBOL NAVIGASI
 document.querySelectorAll("[data-page]").forEach(button => {
   button.addEventListener("click", function() {
-    const pageName = this.dataset.page;
-    showPage(pageName);
+    showPage(this.dataset.page);
   });
 });
 
@@ -77,14 +80,14 @@ document.querySelectorAll("[data-page]").forEach(button => {
 menuToggle.addEventListener("click", function() {
   navigation.classList.toggle("open");
 
-  if (navigation.classList.contains("open")) {
-    menuToggle.textContent = "✕";
-  } else {
-    menuToggle.textContent = "☰";
-  }
+  menuToggle.textContent =
+    navigation.classList.contains("open") ? "✕" : "☰";
 });
 
-// FUNGSI DETAIL TEMA
+// =====================================
+// DETAIL TEMA DEKORASI
+// =====================================
+
 document.querySelectorAll("[data-detail]").forEach(button => {
   button.addEventListener("click", function() {
     const selectedTheme = this.dataset.detail;
@@ -98,12 +101,87 @@ document.querySelectorAll("[data-detail]").forEach(button => {
     document.getElementById("detailDescription").textContent =
       theme.description;
 
-    document.getElementById("detailImage").src =
-      theme.image;
+    const mainImage = document.getElementById("detailImage");
+    mainImage.src = theme.image;
+    mainImage.alt = theme.title;
+
+    // Pilih foto utama secara otomatis
+    selectDecorationImage(mainImage);
 
     showPage("detail");
   });
 });
+
+// =====================================
+// PILIH FOTO DEKORASI
+// =====================================
+
+let selectedDecorationImage = null;
+let whatsappNumber = "6282229041172";
+
+const detailImages =
+  document.querySelectorAll(".detail-container img");
+
+function selectDecorationImage(image) {
+  if (!image || !image.src) return;
+
+  selectedDecorationImage = {
+    url: image.src,
+    alt: image.alt || "Foto dekorasi Gama Decoration"
+  };
+
+  // Tandai foto yang sedang dipilih
+  detailImages.forEach(item => {
+    item.style.cursor = "pointer";
+    item.style.outline = "none";
+    item.style.outlineOffset = "3px";
+  });
+
+  image.style.outline = "3px solid #b89b62";
+  image.style.outlineOffset = "3px";
+
+  updateWhatsAppInquiryLink();
+}
+
+// Buat setiap foto detail bisa diklik
+detailImages.forEach(image => {
+  image.style.cursor = "pointer";
+
+  image.addEventListener("click", function() {
+    selectDecorationImage(this);
+  });
+});
+
+// =====================================
+// TANYA VIA WHATSAPP SESUAI FOTO
+// =====================================
+
+function updateWhatsAppInquiryLink() {
+  const whatsappButton =
+    document.querySelector(".detail-description a.primary-btn");
+
+  if (!whatsappButton || !selectedDecorationImage) {
+    return;
+  }
+
+  const message =
+    "Halo Gama Decoration, saya tertarik dengan dekorasi ini.\n\n" +
+    "Foto yang saya pilih: " +
+    selectedDecorationImage.alt + "\n\n" +
+    "Tautan foto: " +
+    selectedDecorationImage.url + "\n\n" +
+    "Boleh saya mendapatkan informasi mengenai harga dan detail dekorasinya? Terima kasih.";
+
+  whatsappButton.href =
+    "https://wa.me/" +
+    whatsappNumber +
+    "?text=" +
+    encodeURIComponent(message);
+
+  whatsappButton.target = "_blank";
+  whatsappButton.rel = "noopener";
+  whatsappButton.textContent = "Tanya Dekorasi Ini via WhatsApp →";
+}
 
 // =====================================
 // MEMUAT PROFIL DARI SUPABASE
@@ -117,41 +195,30 @@ async function loadBusinessProfile() {
       .eq("content_key", "business_profile")
       .maybeSingle();
 
-    if (error) {
-      throw error;
-    }
+    if (error) throw error;
 
-    // Jika belum ada data, gunakan tampilan HTML awal
-    if (!data || !data.content_value) {
-      return;
-    }
+    if (!data || !data.content_value) return;
 
     const profile = data.content_value;
 
-    // PERBARUI JUDUL WEBSITE
+    // Nama website
     if (profile.name) {
       document.title = profile.name + " | Wedding Decoration";
     }
 
-    // PERBARUI SELURUH ISI DESKRIPSI PROFIL
+    // Seluruh deskripsi profil
     const profileText = document.querySelector(".profile-text");
 
     if (profileText && profile.description) {
-
-      // Hapus semua paragraf lama
-      const oldParagraphs = profileText.querySelectorAll("p");
-
-      oldParagraphs.forEach(paragraph => {
+      profileText.querySelectorAll("p").forEach(paragraph => {
         paragraph.remove();
       });
 
-      // Pisahkan teks berdasarkan baris kosong
       const paragraphs = profile.description
         .split(/\n\s*\n/)
         .map(text => text.trim())
         .filter(text => text.length > 0);
 
-      // Tampilkan setiap bagian sebagai paragraf
       paragraphs.forEach(text => {
         const paragraph = document.createElement("p");
         paragraph.textContent = text;
@@ -159,7 +226,7 @@ async function loadBusinessProfile() {
       });
     }
 
-    // TAMPILKAN TAHUN BERDIRI DAN ALAMAT
+    // Tahun berdiri dan alamat
     if (profileText && (profile.year || profile.address)) {
       const businessInfo = [];
 
@@ -173,11 +240,10 @@ async function loadBusinessProfile() {
 
       const infoParagraph = document.createElement("p");
       infoParagraph.textContent = businessInfo.join(". ") + ".";
-
       profileText.appendChild(infoParagraph);
     }
 
-    // PERBARUI ALAMAT DI FOOTER
+    // Alamat footer
     const footerAddress =
       document.querySelector(".footer-contact p:first-of-type");
 
@@ -185,20 +251,18 @@ async function loadBusinessProfile() {
       footerAddress.textContent = profile.address;
     }
 
-    // PERBARUI NOMOR WHATSAPP
+    // Nomor WhatsApp
     if (profile.whatsapp) {
-      let phoneNumber = profile.whatsapp.replace(/\D/g, "");
+      whatsappNumber = profile.whatsapp.replace(/\D/g, "");
 
-      // Ubah awalan 0 menjadi kode negara Indonesia
-      if (phoneNumber.startsWith("0")) {
-        phoneNumber = "62" + phoneNumber.substring(1);
+      if (whatsappNumber.startsWith("0")) {
+        whatsappNumber = "62" + whatsappNumber.substring(1);
       }
 
-      const whatsappLinks =
-        document.querySelectorAll('a[href*="wa.me/"]');
-
-      whatsappLinks.forEach(link => {
-        link.href = "https://wa.me/" + phoneNumber;
+      document.querySelectorAll('a[href*="wa.me/"]').forEach(link => {
+        if (!link.classList.contains("inquiry-whatsapp")) {
+          link.href = "https://wa.me/" + whatsappNumber;
+        }
       });
 
       const footerWhatsapp =
@@ -208,6 +272,8 @@ async function loadBusinessProfile() {
         footerWhatsapp.textContent =
           "WhatsApp: " + profile.whatsapp;
       }
+
+      updateWhatsAppInquiryLink();
     }
 
     console.log("Profil Gama Decoration berhasil dimuat.");
@@ -220,7 +286,6 @@ async function loadBusinessProfile() {
   }
 }
 
-// JALANKAN PEMUATAN PROFIL
 loadBusinessProfile();
 
 // =====================================
@@ -234,5 +299,4 @@ if (footerYear) {
     `© ${new Date().getFullYear()} Gama Decoration. All Rights Reserved.`;
 }
 
-// SELESAI
 console.log("Gama Decoration Website berhasil dijalankan!");
