@@ -1,8 +1,8 @@
 
- // =====================================
- // GAMA DECORATION
- // Website Navigation, Interaction & Supabase
- // =====================================
+// =====================================
+// GAMA DECORATION
+// Website Navigation, Interaction & Supabase
+// =====================================
 
 const themeData = {
   akad: {
@@ -85,6 +85,51 @@ menuToggle.addEventListener("click", function() {
 });
 
 // =====================================
+// PILIHAN FOTO DAN WHATSAPP
+// =====================================
+
+let selectedDecorationImage = null;
+let whatsappNumber = "6282229041172";
+
+function selectDecorationImage(image) {
+  if (!image || !image.src) return;
+
+  selectedDecorationImage = {
+    url: image.src,
+    alt: image.alt || "Foto dekorasi Gama Decoration"
+  };
+
+  document.querySelectorAll(
+    ".detail-container img, .theme-card > img"
+  ).forEach(item => {
+    item.style.outline = "none";
+    item.style.outlineOffset = "3px";
+  });
+
+  image.style.outline = "3px solid #b89b62";
+  image.style.outlineOffset = "3px";
+
+  updateWhatsAppInquiryLink();
+}
+
+// =====================================
+// FOTO MENU TEMA DEKORASI BISA DIKLIK
+// =====================================
+
+document.querySelectorAll(".theme-card > img").forEach(image => {
+  image.style.cursor = "pointer";
+
+  image.addEventListener("click", function() {
+    const card = this.closest(".theme-card");
+    const detailButton = card.querySelector("[data-detail]");
+
+    if (detailButton) {
+      detailButton.click();
+    }
+  });
+});
+
+// =====================================
 // DETAIL TEMA DEKORASI
 // =====================================
 
@@ -102,10 +147,11 @@ document.querySelectorAll("[data-detail]").forEach(button => {
       theme.description;
 
     const mainImage = document.getElementById("detailImage");
+
     mainImage.src = theme.image;
     mainImage.alt = theme.title;
 
-    // Pilih foto utama secara otomatis
+    // Foto utama otomatis terpilih
     selectDecorationImage(mainImage);
 
     showPage("detail");
@@ -113,37 +159,13 @@ document.querySelectorAll("[data-detail]").forEach(button => {
 });
 
 // =====================================
-// PILIH FOTO DEKORASI
+// FOTO DI HALAMAN DETAIL BISA DIKLIK
 // =====================================
 
-let selectedDecorationImage = null;
-let whatsappNumber = "6282229041172";
+const detailImages = document.querySelectorAll(
+  ".detail-container img"
+);
 
-const detailImages =
-  document.querySelectorAll(".detail-container img");
-
-function selectDecorationImage(image) {
-  if (!image || !image.src) return;
-
-  selectedDecorationImage = {
-    url: image.src,
-    alt: image.alt || "Foto dekorasi Gama Decoration"
-  };
-
-  // Tandai foto yang sedang dipilih
-  detailImages.forEach(item => {
-    item.style.cursor = "pointer";
-    item.style.outline = "none";
-    item.style.outlineOffset = "3px";
-  });
-
-  image.style.outline = "3px solid #b89b62";
-  image.style.outlineOffset = "3px";
-
-  updateWhatsAppInquiryLink();
-}
-
-// Buat setiap foto detail bisa diklik
 detailImages.forEach(image => {
   image.style.cursor = "pointer";
 
@@ -157,8 +179,9 @@ detailImages.forEach(image => {
 // =====================================
 
 function updateWhatsAppInquiryLink() {
-  const whatsappButton =
-    document.querySelector(".detail-description a.primary-btn");
+  const whatsappButton = document.querySelector(
+    ".detail-description a.primary-btn"
+  );
 
   if (!whatsappButton || !selectedDecorationImage) {
     return;
@@ -180,7 +203,8 @@ function updateWhatsAppInquiryLink() {
 
   whatsappButton.target = "_blank";
   whatsappButton.rel = "noopener";
-  whatsappButton.textContent = "Tanya Dekorasi Ini via WhatsApp →";
+  whatsappButton.textContent =
+    "Tanya Dekorasi Ini via WhatsApp →";
 }
 
 // =====================================
@@ -201,12 +225,11 @@ async function loadBusinessProfile() {
 
     const profile = data.content_value;
 
-    // Nama website
     if (profile.name) {
       document.title = profile.name + " | Wedding Decoration";
     }
 
-    // Seluruh deskripsi profil
+    // Deskripsi profil
     const profileText = document.querySelector(".profile-text");
 
     if (profileText && profile.description) {
@@ -244,8 +267,9 @@ async function loadBusinessProfile() {
     }
 
     // Alamat footer
-    const footerAddress =
-      document.querySelector(".footer-contact p:first-of-type");
+    const footerAddress = document.querySelector(
+      ".footer-contact p:first-of-type"
+    );
 
     if (footerAddress && profile.address) {
       footerAddress.textContent = profile.address;
@@ -265,8 +289,9 @@ async function loadBusinessProfile() {
         }
       });
 
-      const footerWhatsapp =
-        document.querySelector(".footer-contact p:nth-of-type(2)");
+      const footerWhatsapp = document.querySelector(
+        ".footer-contact p:nth-of-type(2)"
+      );
 
       if (footerWhatsapp) {
         footerWhatsapp.textContent =
